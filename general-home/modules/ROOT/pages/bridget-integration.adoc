@@ -41,7 +41,7 @@ Before getting started, make sure you have:
 ** Bridget Manager: Configures and manages automations, and includes Bridget User permissions
 ** Bridget Admin: Provides full administrative control, and includes Bridget Manager permissions
 
-For more information, see xref:agent-fabric::get-started.adoc#permissions[Enhanced Experience Permissions].
+For more information, see xref:get-started.adoc#permissions[Enhanced Experience Permissions].
 
 == Access Bridget
 
