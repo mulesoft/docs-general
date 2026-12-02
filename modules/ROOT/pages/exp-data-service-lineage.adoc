@@ -21,7 +21,7 @@ The Lineage tab is available for agents, APIs, and MCP servers when Context Cata
 Data services and their lineage come into Agent Fabric through the Informatica Cloud Data Governance and Catalog (CDGC) scanner:
 
 . You create an Informatica CDGC scanner to connect to your Informatica catalog. See xref:exp-scanners-add-from-providers.adoc[].
-. When the scanner runs, it brings in *data services*—datasets and their metadata, such as schemas, owners, classifications, quality scores, and glossary terms—from Informatica CDGC into the *Data Services* catalog.
+. When the scanner runs, it brings in data services datasets and their metadata, such as schemas, owners, classifications, quality scores, and glossary terms from Informatica CDGC into the *Data Services* catalog.
 . Context Catalog then detects lineage edges that connect those data services to the APIs, MCP servers, and agents that use them, building the agent-to-data lineage graph.
 
 In an agent's lineage graph, Informatica CDGC data assets appear as *Data set* nodes with *Informatica CDGC* as the provider, connected to the endpoints that use them.
@@ -110,7 +110,7 @@ The *Lineage* tab includes controls for working with larger graphs:
 
 == Use Cases
 
-Use Context Catalog lineage to:
+Use lineage to:
 
 * *Impact analysis: "If I change this, what breaks?"* Before you change a dataset or schema, see which agents and services depend on it. For example, before you deprecate a table, see that a production claims-processing agent reads from it.
 * *Unregistered dependencies.* Find endpoints that agents call but that aren't registered in *Portfolio*. They appear as *Not in Portfolio* nodes.
