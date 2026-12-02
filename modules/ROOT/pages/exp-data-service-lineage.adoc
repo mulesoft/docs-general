@@ -1,5 +1,5 @@
 = Viewing Data Service Lineage
-:keywords: lineage, data service, context catalog, agent fabric, informatica, cdgc, data lineage, agent to data, impact analysis, provenance, confidence score
+:keywords: lineage, data service, context catalog, agent fabric, informatica, cdgc, data lineage, agent to data, impact analysis, provenance
 
 Context Catalog is the navigable dependency graph that Agent Fabric reads before it acts. It's a live map of how your AI agents connect through MCP servers and APIs to the enterprise data services and datasets they consume. Data service lineage, runtime tracing, and the Informatica Cloud Data Governance and Catalog (CDGC) integration are how Context Catalog builds that graph. With it, Agent Fabric gains semantic awareness of what data an agent touches, how that data is classified, and what quality and policy constraints apply.
 
@@ -24,6 +24,8 @@ Data services and their lineage come into Agent Fabric through the Informatica C
 . When the scanner runs, it brings in *data services*—datasets and their metadata, such as schemas, owners, classifications, quality scores, and glossary terms—from Informatica CDGC into the *Data Services* catalog.
 . Context Catalog then detects lineage edges that connect those data services to the APIs, MCP servers, and agents that use them, building the agent-to-data lineage graph.
 
+In an agent's lineage graph, Informatica CDGC data assets appear as *Data set* nodes with *Informatica CDGC* as the provider, connected to the endpoints that use them.
+
 Because lineage depends on the Informatica CDGC scanner, no lineage appears until at least one Informatica scanner has run successfully. Runtime lineage discovered by trace scanning is currently available only for services from Amazon (AWS Bedrock).
 
 == Before You Begin
@@ -36,15 +38,12 @@ Before you can view lineage, make sure that:
 
 == How Lineage Is Detected
 
-Context Catalog automatically detects lineage edges—connections between services, such as an API reading from a dataset—by using scanners, runtime configuration, and traffic traces. Each detected edge carries a *confidence score* that shows how certain the system is that the connection is real, along with the source and method used to detect it.
+Context Catalog automatically detects lineage edges, which are connections between services such as an API reading from a dataset. It detects them from scanners, runtime configuration, and traffic traces.
 
-Lineage is classified by how it was detected:
+Lineage is one of two types:
 
-* *Observed* — the connection was seen in runtime configuration or traffic traces (for example, calls captured in Flex Gateway telemetry). Observed lineage carries the highest confidence.
-* *Declared* — the connection was read from registration or configuration metadata, such as an Anypoint MCP Bridge configuration that maps each MCP tool to its backend API operation.
-* *Inferred* — the connection was derived from partial metadata, such as mapping an agent's listed APIs or tools to the MCP servers that expose them.
-
-System-detected edges are a permanent record. The original detection—its confidence score, source, detection method, and timestamp—can't be edited or deleted. You can layer your own judgment on top of a detection, but the original evidence of what the system found, and why, always remains intact.
+* *Runtime (observed in traces)*: the connection was seen in runtime traffic.
+* *Design-time (declared)*: the connection was read from registration or configuration metadata, such as an Anypoint MCP Bridge configuration that maps each MCP tool to its backend API operation.
 
 == View Lineage for a Service
 
@@ -52,37 +51,48 @@ You view lineage from the detail page of a service in a *Portfolio* catalog:
 
 . Open the catalog for the service type you want (for example, *Agents*), then select the service to open its detail page.
 . Select the *Lineage* tab.
-. Review the lineage graph. The current service version is the *Root* node, and connected services branch out from it.
+. From the instance list in the header, select an instance (for example, *Production v1:926d…*). The graph re-renders for that instance.
+. Review the lineage graph. The service you're viewing is the highlighted card, and connected services branch out from it.
 
-If no lineage has been detected yet, the tab shows *No lineage recorded for this service version yet*. When lineage is empty, the tab also shows a *Tip:* with a link to the recommended next step for building lineage—*Enable Trace Scanning*, *Expose as MCP Server*, or *Create Managed Instance*—depending on the aservice and its provider.
+If no lineage has been detected yet, the tab shows *No lineage recorded for this service version yet*. When lineage is empty, the tab also shows a *Tip:* with a link to the recommended next step for building lineage—*Enable Trace Scanning*, *Expose as MCP Server*, or *Create Managed Instance*—depending on the service and its provider.
 
 == Read the Lineage Graph
 
-The lineage graph is a topology view rooted at the current service version. Each node represents a service, a deployment instance, or an external data source, and each edge represents a directed relationship between two nodes.
+The lineage graph is rooted at the service you're viewing, shown as a highlighted card. Other nodes are laid out by hop distance from the root. Each node represents a service or an external endpoint, and each edge represents a directed relationship between two nodes.
+
+Each node shows *Seen <time> ago*, which is when a scan or trace last saw the node.
+
+// TODO: Confirm with the team what "Seen" means for a node reached only through design-time edges.
 
 === Node Types
 
-Nodes are grouped into lanes and labeled by type:
+Each card's icon shows the service type, and the subtitle under the name shows the provider, such as *Amazon Bedrock AgentCore*, *MuleSoft*, *Amazon API Gateway*, *Informatica CDGC*, or *Other*.
 
-* *Service* — a registered service, further identified by type: *Broker*, *Agent*, *MCP*, *LLM*, *API*, *Mule App*, or *Data set*.
-* *Instance* — a deployment instance.
-* *Data source* — an external data source that isn't registered in *Portfolio*.
+// TODO: Confirm the icons for Broker, MCP, LLM, and Mule App.
+[cols="1,3"]
+|===
+|Icon |Type
 
-The *Root* label marks the service version you're viewing. Nodes that aren't registered in *Portfolio* are marked *Unregistered service*, *Not a registered service*, or *Not in Portfolio*.
+|Robot |Agent
+|Globe |API
+|Database |Data set
+|Link |External URL
+|TBD |Broker
+|TBD |MCP
+|TBD |LLM
+|TBD |Mule App
+|===
+
+Assets that aren't registered in *Portfolio*, such as URLs and Lambda ARNs, appear as dashed cards of type *External URL* with a *Not in Portfolio* badge.
 
 === Edges and Provenance
 
-Each edge shows the direction of the relationship and how it was detected. The graph legend distinguishes:
+Each edge shows the direction of the relationship. The line style shows how the relationship was detected:
 
-* *Observed* — detected in runtime traffic or configuration.
-* *Inferred* — derived from partial or heuristic metadata.
+* Solid line: *Runtime (observed in traces)*
+* Dotted line: *Design-time (declared)*
 
-Edges are also labeled by when the relationship was established:
-
-* *Design-time (declared)* — declared in registration or configuration.
-* *Runtime (observed in traces)* — observed in runtime traffic.
-
-For any node, the graph summarizes how many upstream and downstream relationships it has and how many connected services exist across how many types.
+Hover over an edge to see its label.
 
 == Explore Lineage in Detail
 
@@ -91,17 +101,20 @@ The *Lineage* tab includes controls for working with larger graphs:
 * *Explore lineage* — opens the *Lineage explorer* in a fullscreen view.
 * *Scan for traces* — for supported providers, scans live traffic to add runtime (*Observed*) connections to the graph. A message confirms when scanning starts, and results can take a few minutes to appear.
 * *Zoom in*, *Zoom out*, and *Reset zoom* — adjust the graph scale.
-* service-type filters — narrow the graph to specific service types.
-* Select a node to open its details, including its description, ID, and URL. When the service is registered, select *View in Portfolio* to open its detail page. If details aren't available, the drawer shows *Details unavailable*.
+* Select a node to highlight its connected path and dim the rest of the graph. A drawer opens with:
+** Name and type (for example, *rest-api*)
+** Provider and when the node was last seen
+** *View in Portfolio* link
+** Lineage context: upstream (←) and downstream (→) neighbors
+** ID and instance ID
 
 == Use Cases
 
-Context Catalog is one graph that you read through four lenses. Each lens answers a different question about your agents and the data services they depend on:
+Use Context Catalog lineage to:
 
-* *Operational—"If I change this, what breaks?"* Before changing a dataset or schema, trace which agents, workflows, and downstream systems depend on it. For example, before deprecating a Snowflake table, see that a production Claims Processing Agent reads from it. The same paths explain an agent's output—which dataset, version, and route influenced a response—and support root-cause analysis when an agent gives a bad answer, including tracing failures back to freshness, completeness, or schema issues in the underlying data.
-* *Governance—"What sensitive data can this reach?"* Propagate classifications such as PII, confidential, certified, or expired along the graph to see which agents can reach sensitive data, and use that to inform policy recommendations. Because the graph is a defensible record of what data an agent used, it also supports audit and compliance reviews.
-* *Cost and efficiency—"Where are we wasting spend?"* Join the graph with usage to surface bloated tool sets, idle services, and oversized models, so you can trim what isn't earning its cost.
-* *Deployment and hygiene—"Does config match reality?"* Compare declared connections against what's observed in runtime traffic to find drift, dead connections, and undeclared shadow dependencies, so the deployed system matches its intended configuration.
+* *Impact analysis: "If I change this, what breaks?"* Before you change a dataset or schema, see which agents and services depend on it. For example, before you deprecate a table, see that a production claims-processing agent reads from it.
+* *Unregistered dependencies.* Find endpoints that agents call but that aren't registered in *Portfolio*. They appear as *Not in Portfolio* nodes.
+* *Data access.* See which Informatica CDGC data sets an agent reaches, and through which APIs and MCP servers.
 
 == See Also
 
