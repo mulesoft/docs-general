@@ -54,7 +54,7 @@ You view lineage from the detail page of a service in a *Portfolio* catalog:
 . From the instance list in the header, select an instance (for example, *Production v1:926d…*). The graph re-renders for that instance.
 . Review the lineage graph. The service you're viewing is the highlighted card, and connected services branch out from it.
 
-If no lineage has been detected yet, the tab shows *No lineage recorded for this service version yet*. When lineage is empty, the tab also shows a *Tip:* with a link to the recommended next step for building lineage—*Enable Trace Scanning*, *Expose as MCP Server*, or *Create Managed Instance*—depending on the service and its provider.
+If no lineage has been detected yet, the tab shows *No lineage recorded for this service version yet*. When lineage is empty, the tab also shows a *Tip:* with a link to the recommended next step for building lineage, for example, *Enable Trace Scanning*, *Expose as MCP Server*, or *Create Managed Instance* depending on the service and its provider.
 
 == Read the Lineage Graph
 
