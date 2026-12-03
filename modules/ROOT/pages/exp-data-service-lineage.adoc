@@ -21,10 +21,10 @@ The Lineage tab is available for agents, APIs, and MCP servers when Context Cata
 Data services and their lineage come into Agent Fabric through the Informatica Cloud Data Governance and Catalog (CDGC) scanner:
 
 . You create an Informatica CDGC scanner to connect to your Informatica catalog. See xref:exp-scanners-add-from-providers.adoc[].
-. When the scanner runs, it brings in data services datasets and their metadata, such as schemas, owners, classifications, quality scores, and glossary terms from Informatica CDGC into the *Data Services* catalog.
+. When the scanner runs, it brings datasets and their metadata, such as schemas, owners, classifications, quality scores, and glossary terms from Informatica CDGC into the *Data* catalog as data services.
 . Context Catalog then detects lineage edges that connect those data services to the APIs, MCP servers, and agents that use them, building the agent-to-data lineage graph.
 
-In an agent's lineage graph, Informatica CDGC data assets appear as *Data set* nodes with *Informatica CDGC* as the provider, connected to the endpoints that use them.
+In an agent's lineage graph, Informatica CDGC data services appear as *Datasets* nodes with *Informatica CDGC* as the provider, connected to the endpoints that use them.
 
 Because lineage depends on the Informatica CDGC scanner, no lineage appears until at least one Informatica scanner has run successfully. Runtime lineage discovered by trace scanning is currently available only for services from Amazon (AWS Bedrock).
 
@@ -34,7 +34,7 @@ Before you can view lineage, make sure that:
 
 * Your administrator has enabled the Context Catalog feature for your organization.
 * An Informatica Cloud Data Governance and Catalog (CDGC) scanner has run so that data services, classifications, and glossary terms are ingested into the registry. See xref:exp-scanners-add-from-providers.adoc[] and xref:exp-scanners-prerequisites-reference.adoc[].
-* To view runtime lineage from trace scanning, the service was discovered from Amazon (AWS Bedrock). Trace scanning currently isn't available for other providers.
+* To view runtime lineage from trace scanning, the service must be discovered from Amazon Bedrock. Trace scanning currently isn't available for other providers.
 
 == How Lineage Is Detected
 
@@ -114,7 +114,7 @@ Use lineage to:
 
 * *Impact analysis: "If I change this, what breaks?"* Before you change a dataset or schema, see which agents and services depend on it. For example, before you deprecate a table, see that a production claims-processing agent reads from it.
 * *Unregistered dependencies.* Find endpoints that agents call but that aren't registered in *Portfolio*. They appear as *Not in Portfolio* nodes.
-* *Data access.* See which Informatica CDGC data sets an agent reaches, and through which APIs and MCP servers.
+* *Data access.* See which Informatica CDGC datasets an agent reaches, and through which APIs and MCP servers.
 
 == See Also
 
