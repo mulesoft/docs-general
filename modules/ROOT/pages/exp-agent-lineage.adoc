@@ -80,14 +80,14 @@ Each card's icon shows the service type, and the subtitle under the name shows t
 |===
 |Icon |Type
 
-|image:icon-lineage-agent.svg["Agent icon",20,20] |Agent
-|image:icon-lineage-api.svg["API icon",20,20] |API
-|image:icon-lineage-data-set.svg["Data set icon",20,20] |Data set
-|image:icon-lineage-external-url.svg["External URL icon",20,20] |External URL
-|image:icon-lineage-llm.svg["LLM icon",20,20] |LLM
-|image:icon-lineage-mcp.svg["MCP icon",20,20] |MCP
-|image:icon-lineage-broker.svg["Broker icon",20,20] |Broker
-|image:icon-lineage-mule-app.svg["Mule App icon",20,20] |Mule App
+|image:icon-lineage-agent.png["Agent icon",20,20] |Agent
+|image:icon-lineage-api.png["API icon",20,20] |API
+|image:icon-lineage-data-set.png["Data set icon",20,20] |Data set
+|image:icon-lineage-external-url.png["External URL icon",20,20] |External URL
+|image:icon-lineage-llm.png["LLM icon",20,20] |LLM
+|image:icon-lineage-mcp.png["MCP icon",20,20] |MCP
+|image:icon-lineage-broker.png["Broker icon",20,20] |Broker
+|image:icon-lineage-mule-app.png["Mule App icon",20,20] |Mule App
 |===
 
 Services that aren't registered in *Portfolio*, such as URLs and Lambda ARNs, appear as dashed cards of type *External URL* with a *Not in Portfolio* badge.
