@@ -37,7 +37,7 @@ Cross-gateway conformance::
 A unified view of compliance status across APIs hosted on Anypoint Platform gateways and connected third-party provider gateways. Access cross-gateway conformance from the *Governed Services* tab of an active governance strategy. Use the *Any provider* filter to compare conformance by platform or focus on a specific provider.
 
 Data service::
-A dataset and its metadata ingested from Informatica Cloud Data Governance and Catalog (CDGC) into the Agent Fabric registry, normalized into a model that includes name, type, source system, owner, classifications, quality score, and glossary terms. Data services appear in the *Data* catalog and appear as data set nodes in Agent Lineage.
+A dataset and its metadata ingested from Informatica Cloud Data Governance and Catalog (CDGC) into the Agent Fabric registry. The data is normalized into a model that includes name, type, source system, owner, classifications, and glossary terms. Data services appear in the *Data* catalog and appear as dataset nodes in Agent Lineage.
 
 Enhanced experience::
 The new MuleSoft UI for managing your AI portfolio, including governance, instance management, observability, and agentic experiences.
@@ -78,7 +78,7 @@ Instance::
 A deployed version of a service on a specific gateway or runtime. Instances receive traffic on the Instance URL and proxy requests to the Target URL. Supported service types include APIs, agents, MCP servers, and Model proxies.
 
 Lineage::
-A graph of directed relationships that connects an agent to the data services it consumes, spanning agent, MCP server, API, and dataset. Agent Lineage detects lineage edges from scanners, runtime configuration, and traffic traces, and classifies each edge as runtime (observed in traces) or design-time (declared). View lineage from the *Lineage* tab on a service detail page. Runtime lineage from trace scanning is currently available only for services from Amazon.
+A graph of directed relationships that connects an agent to the data services it consumes. The graph spans agents, MCP servers, APIs, and datasets. Agent Lineage detects lineage edges from scanners, runtime configuration, and traffic traces, and classifies each edge as runtime (observed in traces) or design-time (declared). View lineage from the *Lineage* tab on a service detail page. Runtime lineage from trace scanning is available only for services from Amazon.
 
 Model Proxy::
 A gateway-backed service that routes requests to a large language model. Model proxies register in the Model Proxies catalog and support instance management, policy application, and token usage monitoring.

@@ -4,7 +4,7 @@
 
 Agent Lineage is the navigable dependency graph of how your AI agents connect to the MCP servers, APIs, and other services they call, and to the data they reach through them. It shows what an agent depends on and what depends on it, so you can see the effect of a change before you make it.
 
-Agent Lineage keeps the graph thin: it stores only the connections between services. Details such as authentication, cost, data classification, and credentials stay with the systems that own them and resolve on demand, so the graph stays a fast, current map rather than a copy of everything it points to.
+Agent Lineage keeps the graph thin: It stores only the connections between services. Details such as authentication, cost, data classification, and credentials stay with the systems that own them and resolve on demand. The graph stays a fast, current map rather than a copy of everything it points to.
 
 Use Agent Lineage to analyze the impact of a change, find dependencies that aren't registered in *Portfolio*, and see which data sources an agent can reach.
 
@@ -12,7 +12,7 @@ Use Agent Lineage to analyze the impact of a change, find dependencies that aren
 ====
 Agent Lineage is available only when your administrator has enabled the feature for your organization. When it's enabled, the *Lineage* tab appears for agents, APIs, and MCP servers.
 
-Runtime lineage discovered by trace scanning is currently available only for services from Amazon.
+Runtime lineage discovered by trace scanning is available only for services from Amazon.
 ====
 
 == How Agent Lineage Is Built
@@ -21,11 +21,11 @@ Agent Lineage builds the graph from three sources:
 
 * *Scanners*: Services that scanners discover from your providers become nodes in the graph.
 * *Design-time metadata*: Registration and configuration metadata declares connections, such as an Anypoint MCP Bridge configuration that maps each MCP tool to its backend API operation.
-* *Trace scanning*: Runtime traffic traces show connections that services actually use. Trace scanning is currently available only for services from Amazon.
+* *Trace scanning*: Runtime traffic traces show connections that services actually use. Trace scanning is available only for services from Amazon.
 
 === Add Data Assets with Context Catalog
 
-Context Catalog is the part of Agent Lineage that connects the graph to your Informatica Cloud Data Governance and Catalog (CDGC) data assets, showing which data sources an agent can reach and the CDGC metadata on them.
+Context Catalog is the part of Agent Lineage that connects the graph to your Informatica Cloud Data Governance and Catalog (CDGC) data assets. It shows which data sources an agent can reach and the CDGC metadata on them.
 
 To add data assets to the graph:
 
@@ -33,17 +33,17 @@ To add data assets to the graph:
 . When the scanner runs, it brings datasets and their metadata from Informatica CDGC into the *Data* catalog as data services.
 . Agent Lineage detects the lineage edges that connect those data services to the APIs, MCP servers, and agents that use them.
 
-In the lineage graph, Informatica CDGC data services appear as data set nodes with *Informatica CDGC* as the provider, connected to the services that use them.
+In the lineage graph, Informatica CDGC data services appear as dataset nodes with *Informatica CDGC* as the provider, connected to the services that use them.
 
-Agent Lineage works without an Informatica CDGC scanner. Without one, the graph shows agents, APIs, MCP servers, and other services, but no data set nodes from Informatica CDGC.
+Agent Lineage works without an Informatica CDGC scanner. Without one, the graph shows agents, APIs, MCP servers, and other services, but no dataset nodes from Informatica CDGC.
 
 == Before You Begin
 
-Before you view lineage, make sure that:
+Before you view lineage, check that:
 
 * Your administrator has enabled Agent Lineage for your organization.
-* To see data set nodes from Informatica CDGC, an Informatica CDGC scanner has run successfully. See xref:exp-scanners-add-from-providers.adoc[] and xref:exp-scanners-prerequisites-reference.adoc[].
-* To see runtime lineage from trace scanning, the service is discovered from Amazon. Trace scanning currently isn't available for other providers.
+* An Informatica CDGC scanner has run successfully. This is required to see dataset nodes from Informatica CDGC. See xref:exp-scanners-add-from-providers.adoc[] and xref:exp-scanners-prerequisites-reference.adoc[].
+* The service is discovered from Amazon. This is required to see runtime lineage from trace scanning. Trace scanning isn't available for other providers.
 
 == How Lineage Is Detected
 
@@ -63,32 +63,28 @@ You view lineage from the detail page of a service in a *Portfolio* catalog:
 . From the instance list in the header, select an instance (for example, *Production v1:926d…*). The graph re-renders for that instance.
 . Review the lineage graph. The service you're viewing is the highlighted card, and connected services branch out from it.
 
-If no lineage has been detected yet, the tab shows *No lineage recorded for this service version yet*. When lineage is empty, the tab also shows a *Tip:* with a link to the recommended next step for building lineage, for example, *Enable Trace Scanning*, *Expose as MCP Server*, or *Create Managed Instance*, depending on the service and its provider.
+If no lineage has been detected yet, the tab shows *No lineage recorded for this service version yet*. The tab also shows a *Tip:* with a link to the recommended next step for building lineage. Depending on the service and its provider, the link is *Enable Trace Scanning*, *Expose as MCP Server*, or *Create Managed Instance*.
 
 == Read the Lineage Graph
 
 The lineage graph is rooted at the service you're viewing, shown as a highlighted card. Other nodes are laid out by hop distance from the root. Each node represents a service or an external endpoint, and each edge represents a directed relationship between two nodes.
 
-For runtime lineage, each node shows *Seen <time> ago* (for example, *Seen 2mo ago*), which is when a trace last saw the node. For example, if a trace saw a node yesterday but not today, the node shows that it was seen 1 day ago.
+For runtime lineage, each node shows *Seen <time> ago* (for example, *Seen 2mo ago*), which is when a trace last saw the node. If a trace saw a node yesterday but not today, the node shows *Seen 1d ago*.
 
 === Node Types
 
 Each card's icon shows the service type, and the subtitle under the name shows the provider, such as *Amazon Bedrock AgentCore*, *MuleSoft*, *Amazon API Gateway*, *Informatica CDGC*, or *Other*.
 
-// TODO: Confirm the Broker, MCP, LLM, and Mule App icons with UX. Icons are taken from the omni-app lineage source (lineageNodePresentation.tsx).
-[cols="1,3",options="header"]
-|===
-|Icon |Type
+The node types are:
 
-|image:icon-lineage-agent.png["Agent icon",20,20] |Agent
-|image:icon-lineage-api.png["API icon",20,20] |API
-|image:icon-lineage-data-set.png["Data set icon",20,20] |Data set
-|image:icon-lineage-external-url.png["External URL icon",20,20] |External URL
-|image:icon-lineage-llm.png["LLM icon",20,20] |LLM
-|image:icon-lineage-mcp.png["MCP icon",20,20] |MCP
-|image:icon-lineage-broker.png["Broker icon",20,20] |Broker
-|image:icon-lineage-mule-app.png["Mule App icon",20,20] |Mule App
-|===
+* image:icon-lineage-agent.png["Agent icon",20,20] Agent
+* image:icon-lineage-api.png["API icon",20,20] API
+* image:icon-lineage-data-set.png["Data set icon",20,20] Data set
+* image:icon-lineage-external-url.png["External URL icon",20,20] External URL
+* image:icon-lineage-llm.png["LLM icon",20,20] LLM
+* image:icon-lineage-mcp.png["MCP icon",20,20] MCP
+* image:icon-lineage-broker.png["Broker icon",20,20] Broker
+* image:icon-lineage-mule-app.png["Mule App icon",20,20] Mule App
 
 Services that aren't registered in *Portfolio*, such as URLs and Lambda ARNs, appear as dashed cards of type *External URL* with a *Not in Portfolio* badge.
 
@@ -105,24 +101,26 @@ Hover over an edge to see its label.
 
 The *Lineage* tab includes controls for working with larger graphs:
 
-// TODO: Confirm the exact label of the Explore lineage button with the team.
-* *Explore lineage*: Opens the *Lineage explorer* in a fullscreen view.
+* *Expand lineage*: Select the expand icon to open the lineage explorer in a fullscreen view.
 * *Scan for traces*: For supported providers, scans live traffic to add runtime connections to the graph. A message confirms when scanning starts, and results can take a few minutes to appear.
-* Zoom controls: Select zoom out or zoom in to adjust the graph scale. The current zoom percentage appears between the two controls.
-* Select a node to highlight its connected path and dim the rest of the graph. A drawer opens with:
-** Name and type (for example, *rest-api*)
-** Provider and when the node was last seen
-** *View in Portfolio* link
-** Lineage context: upstream (←) and downstream (→) neighbors
-** ID and instance ID
+* *Zoom controls*: Select zoom out or zoom in to adjust the graph scale. The current zoom percentage appears between the two controls.
+* *Node details*: Select a node to highlight its connected path and dim the rest of the graph. A drawer opens with details about the node.
+
+The node drawer shows:
+
+* Name and type (for example, *rest-api*)
+* Provider and when the node was last seen
+* *View in Portfolio* link
+* Lineage context: upstream (←) and downstream (→) neighbors
+* ID and instance ID
 
 == Use Cases
 
 Use Agent Lineage for:
 
-* *Impact analysis: "If I change this, what breaks?"* Before you change a dataset or schema, see which agents and services depend on it. For example, before you deprecate a table, see that a production claims-processing agent reads from it.
-* *Unregistered dependencies.* Find endpoints that agents call but that aren't registered in *Portfolio*. They appear as *Not in Portfolio* nodes.
-* *Data access.* With Context Catalog, see which Informatica CDGC data sources an agent can reach, through which APIs and MCP servers, and the CDGC metadata on them.
+* *Impact analysis*: Before you change a dataset or schema, see which agents and services depend on it. For example, before you deprecate a table, see that a production claims-processing agent reads from it.
+* *Unregistered dependencies*: Find endpoints that agents call but that aren't registered in *Portfolio*. They appear as *Not in Portfolio* nodes.
+* *Data access*: With Context Catalog, see which Informatica CDGC data sources an agent can reach, through which APIs and MCP servers, and the CDGC metadata on them.
 
 == See Also
 
