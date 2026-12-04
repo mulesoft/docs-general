@@ -188,7 +188,7 @@ If a scanner ran successfully, but services aren't appearing:
 .. Check for any error messages in the scan history.
 
 . Review catalog filters:
-.. From *Portfolio*, check that you're viewing the correct catalog (APIs, Agents, MCP Servers, Model Proxies, or Gateways).
+.. From *Portfolio*, check that you're viewing the correct catalog (APIs, Agents, MCP Servers, Model Proxies, Gateways, or Data).
 .. Clear any filters that might be hiding the services.
 .. Try using the search function to find specific services by name.
 
@@ -203,6 +203,10 @@ Some resources might not be imported if they don't meet the criteria for the cat
 +
 Services might be registered in a different business group than you're currently viewing.
 .. Switch business groups if needed to find the services.
+
+=== Data Assets Not Showing
+
+If an Informatica CDGC scanner ran but data assets don't appear in the *Data* catalog, or a data asset has no hierarchy, see xref:exp-data-catalog-overview.adoc#troubleshoot[Troubleshoot Data Assets].
 
 === Metrics Not Displaying
 
@@ -410,5 +414,6 @@ If these troubleshooting steps don't resolve your issue:
 * xref:exp-ai-assistant-troubleshoot.adoc[]
 * xref:exp-providers-manage.adoc[]
 * xref:exp-scanners-manage.adoc[]
+* xref:exp-data-catalog-overview.adoc[]
 * xref:browser-support.adoc[]
 include::release-notes::partial$release-notes/rn-known-issues.adoc[tag=knownIssuesSeeAlsoLink]

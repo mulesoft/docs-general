@@ -36,6 +36,12 @@ A view on the detail pages of agents, APIs, and MCP servers that shows complianc
 Cross-gateway conformance::
 A unified view of compliance status across APIs hosted on Anypoint Platform gateways and connected third-party provider gateways. Access cross-gateway conformance from the *Governed Services* tab of an active governance strategy. Use the *Any provider* filter to compare conformance by platform or focus on a specific provider.
 
+Data asset::
+A catalog source, such as a database, and its metadata, ingested from Informatica Cloud Data Governance and Catalog (CDGC) by an Informatica CDGC scanner. A data asset includes the source's databases, schemas, tables, and columns, and their descriptions, sensitivity levels, classifications, and glossary terms. Data assets are listed in the *Data* catalog. See xref:exp-data-catalog-overview.adoc[].
+
+Data catalog::
+The *Data* catalog in *Portfolio* that lists data assets from Informatica CDGC. Open a data asset to review its *Overview* and *Hierarchy* tabs. Available only when your administrator enables the feature.
+
 Data service::
 A dataset and its metadata ingested from Informatica Cloud Data Governance and Catalog (CDGC) into the Agent Fabric registry. The data is normalized into a model that includes name, type, source system, owner, classifications, and glossary terms. Data services appear in the *Data* catalog and appear as dataset nodes in Agent Lineage.
 

@@ -1,0 +1,147 @@
+= Viewing Data Assets in the Data Catalog
+:keywords: data catalog, data assets, data, context catalog, informatica, cdgc, hierarchy, schema, table, column, data classification, sensitivity, glossary terms, pii, agent fabric
+
+The *Data* catalog in *Portfolio* lists the data assets your AI agents, MCP servers, and APIs can reach. A data asset is a catalog source, such as a database, and its metadata, ingested from Informatica Cloud Data Governance and Catalog (CDGC). The metadata includes the source's databases, schemas, tables, and columns, and the descriptions, sensitivity levels, classifications, and business glossary terms that CDGC applies to them.
+
+Use the *Data* catalog to see what data exists, where it lives, and how sensitive it is, without leaving the enhanced experience. Together with Agent Lineage, it shows which agents can reach sensitive data.
+
+[NOTE]
+====
+The *Data* catalog is available only when your administrator has enabled it for your organization. When it's enabled, *Data* appears in the *Portfolio* section of the left navigation.
+====
+
+== How Data Assets Get into the Catalog
+
+You don't register data assets manually. An Informatica CDGC scanner brings them into the catalog:
+
+. Create an Informatica CDGC scanner to connect to your Informatica catalog. See xref:exp-scanners-add-from-providers.adoc#informatica-cloud-data-governance-and-catalog-cdgc-scanner[Informatica Cloud Data Governance and Catalog (CDGC) Scanner].
+. When the scanner runs, it ingests catalog sources and their metadata from CDGC. In the scan results, the ingested assets are listed in the *Data* section.
+. The assets appear in the *Data* catalog with *Informatica CDGC* as the provider.
+
+Each later scan refreshes the metadata. A data asset's *Overview* tab shows when it was last scanned.
+
+CDGC remains the system of record. You can't edit descriptions, sensitivity levels, classifications, or glossary terms in the enhanced experience. To change them, update them in Informatica CDGC and wait for the next scan. To open the asset in CDGC, select *Open in Informatica CDGC* on the asset's detail page.
+
+== What a Data Asset Contains
+
+A data asset is organized as a hierarchy:
+
+* *Source*: The catalog source in CDGC, such as a database system.
+* *Database*
+* *Schema*
+* *Table* or *view*
+* *Column*
+
+For each level, the catalog shows the metadata that CDGC supplies, such as a description, sensitivity level, and glossary terms. Column details also include the data type, whether the column is nullable, and whether it contains personally identifiable information (PII).
+
+== Sensitivity, Classifications, and Glossary Terms
+
+The catalog shows three kinds of governance metadata from CDGC:
+
+* *Sensitivity*: How sensitive the data is, shown as *Low*, *Medium*, or *High*.
+* *Classifications*: Labels that CDGC applies to data, such as PII, protected health information (PHI), or confidential data, and regulatory tags such as General Data Protection Regulation (GDPR), Health Insurance Portability and Accountability Act (HIPAA), and Payment Card Industry (PCI).
+* *Glossary Terms*: Business glossary terms from CDGC that describe what the data means, such as _Customer_ or _Order_.
+
+The *Overview* tab counts the columns that contain PII, for the whole asset and for each table. Use these counts to find sensitive data quickly.
+
+If CDGC hasn't classified an asset, the catalog doesn't show sensitivity or PII information for it. That doesn't mean the asset contains no sensitive data.
+
+== Data Assets in Agent Lineage
+
+Data assets don't have their own *Lineage* tab. Instead, they appear as *Data set* nodes in the lineage graphs of the agents, MCP servers, and APIs that use them. To see which services can reach a data asset, open the lineage of those services. See xref:exp-agent-lineage.adoc[].
+
+Agent Lineage is a separate feature. Your organization can have the *Data* catalog without Agent Lineage, or Agent Lineage without the *Data* catalog.
+
+== Before You Begin
+
+Check that:
+
+* Your administrator has enabled the *Data* catalog for your organization.
+* An Informatica CDGC scanner has run successfully. See xref:exp-scanners-add-from-providers.adoc[] and xref:exp-scanners-prerequisites-reference.adoc[].
+
+== Find a Data Asset
+
+. From *Portfolio*, select *Data*.
+. Browse the list of data assets. Each asset shows its *Provider* and when it was last updated.
+. To narrow the list, do any of the following:
+* Search for an asset by name.
+* Click *Filters*, and then filter by *Provider*.
+* Sort by name or by last updated.
+. Select a data asset to open its detail page.
+
+If the catalog is empty, the page shows *No Data found*. See <<troubleshoot>>.
+
+== Review the Overview Tab
+
+The header of the detail page shows the asset's *Provider* and *Source*. To view the asset in Informatica CDGC, click *Open in Informatica CDGC*.
+
+The *Overview* tab shows:
+
+* *Catalog scan*: The *Scanner version*, *Last scanned by*, and *Last scanned at* values for the most recent scan.
+* *Summary counts*: The number of *Databases*, *Schemas*, *Tables*, *Columns*, and *PII columns* in the asset.
+* *Tables*: One card for each table, with its database, schema, and the number of columns and PII columns. To see a table's columns, expand *Columns*. Each column shows its data type, whether it's *Nullable*, and whether it's marked *PII*.
+
+If CDGC returned no tables for the asset, the tab shows *No catalog metadata is available for this data asset*.
+
+== Explore the Hierarchy Tab
+
+The *Hierarchy* tab shows the asset as a tree, from the catalog source down to databases, schemas, tables, views, and columns. A summary above the tree shows the number of tables and views and the number of schemas they're spread across.
+
+. Select the *Hierarchy* tab.
++
+Loading the hierarchy of a large catalog source can take up to a minute.
+. To expand or collapse a level, click the arrow next to its name.
+. Review the columns of the tree:
++
+[%header,cols="1,3"]
+|===
+| Column | Description
+| *Name* | Name of the source, database, schema, table, view, or column.
+| *Type* | Level in the hierarchy, or the data type for a column.
+| *Description* | Description from CDGC.
+| *Sensitivity* | Sensitivity level from CDGC: *Low*, *Medium*, or *High*.
+| *Glossary Terms* | Business glossary terms that CDGC applies to the item.
+|===
++
+A dash (*—*) means that CDGC supplied no value.
+
+== Ask About Data Assets with AI
+
+You can ask about data assets in natural language from Ask Omni, Slack, or a connected MCP client. For example:
+
+* _Which data assets contain PII?_
+* _Show the tables and columns in the orders database._
+* _What glossary terms are applied to the customer schema?_
+
+The assistant answers about one data asset at a time and can't change any metadata. It returns the asset's hierarchy, classifications, glossary terms, and PII status: *PII found*, *No PII*, *Unclassified* (CDGC hasn't classified the asset), or *Unknown*. See xref:exp-ai-assistant-use.adoc[], xref:exp-slack-integrate.adoc[], and xref:exp-claude-desktop-connect.adoc[].
+
+[[troubleshoot]]
+== Troubleshoot Data Assets
+
+[%header,cols="1,2"]
+|===
+| Issue | What to do
+| *Data* doesn't appear in the left navigation.
+| The *Data* catalog isn't enabled for your organization. Contact your administrator.
+
+| The catalog shows *No Data found*.
+| No Informatica CDGC scanner has run successfully yet. From *Platform* > *Providers*, check the scanner's scan history for errors, and confirm that the scan results list assets in the *Data* section. See xref:exp-scanners-view-details.adoc[].
+
+| The *Hierarchy* tab shows *No hierarchy available for this asset*.
+| CDGC didn't supply hierarchy metadata for the asset. Check the asset in Informatica CDGC, and then wait for the next scan.
+
+| The *Hierarchy* tab shows *This asset is missing required connection details, so its hierarchy cannot be displayed*.
+| The asset's connection details in CDGC are incomplete. Update the catalog source in Informatica CDGC, and then wait for the next scan.
+
+| Descriptions, sensitivity, or glossary terms are missing or out of date.
+| The catalog shows the metadata from the most recent scan. Update the metadata in Informatica CDGC, and then wait for the next scan or run the scanner again. Check *Last scanned at* on the *Overview* tab.
+|===
+
+== See Also
+
+* xref:exp-scanners-add-from-providers.adoc[]
+* xref:exp-scanners-prerequisites-reference.adoc[]
+* xref:exp-scanners-manage.adoc[]
+* xref:exp-agent-lineage.adoc[]
+* xref:exp-troubleshoot.adoc[]
+* xref:exp-glossary.adoc[]
