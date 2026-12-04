@@ -8,4 +8,16 @@ Browse videos by product or topic, or search titles, descriptions, and documenta
 
 ++++
 <script id="video-hub-catalog" type="application/json"></script>
+<script id="video-hub-learning-paths" type="application/json">
+[
+  {
+    "title": "Getting started with MuleSoft",
+    "description": "A short introduction to the platform.",
+    "steps": [
+      { "title": "Platform overview" },
+      { "title": "Build your first API" }
+    ]
+  }
+]
+</script>
 ++++
