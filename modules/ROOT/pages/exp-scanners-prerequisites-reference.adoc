@@ -264,7 +264,7 @@ a|
 *Setup:* At least one CDGC catalog source registered (for example, a Snowflake connection) so that datasets, classifications, glossary terms, and quality metrics are available to ingest
 
 [NOTE]
-The Informatica CDGC scanner is part of the Context Catalog capability in Agent Fabric and is available only when your administrator has enabled the feature for your organization.
+The Informatica CDGC scanner is part of Agent Lineage in Agent Fabric and is available only when your administrator has enabled Agent Lineage for your organization.
 | Amazon (AWS Secrets Manager)
 | Vault
 a|

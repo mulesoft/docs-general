@@ -53,7 +53,7 @@
   ** xref:exp-services-monitoring.adoc[]
    *** xref:exp-services-view-detailed-metrics.adoc[]
    *** xref:exp-alerts-configure-notifications.adoc[]
-   *** xref:exp-data-service-lineage.adoc[]
+   *** xref:exp-agent-lineage.adoc[]
   ** xref:exp-connect-with-external-systems.adoc[]
    *** xref:exp-slack-integrate.adoc[]
    // *** xref:exp-teams-integrate.adoc[]

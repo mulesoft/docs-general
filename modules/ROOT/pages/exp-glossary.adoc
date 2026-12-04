@@ -19,7 +19,7 @@ Agent card::
 A metadata file that describes an agent's capabilities, endpoint, and connection details. Upload an agent card during manual registration, or point to an A2A endpoint to fetch one automatically.
 
 Agent Lineage::
-A capability in Agent Fabric that connects AI agents to the enterprise data services they consume, creating a navigable lineage graph from agent to MCP server to API to dataset. Lineage is built on the Informatica Cloud Data Governance and Catalog (CDGC) integration and gives Agent Fabric awareness of what data an agent touches, how it's classified, and what quality and policy constraints apply. Available only when your administrator enables the feature.
+A capability in Agent Fabric that builds a navigable dependency graph of how AI agents connect to the MCP servers, APIs, and other services they call, and to the data they reach through them. Agent Lineage builds the graph from scanners, design-time metadata, and trace scanning. When an Informatica Cloud Data Governance and Catalog (CDGC) scanner is set up, Context Catalog adds CDGC data assets to the graph. Available only when your administrator enables the feature.
 
 Akamai security findings::
 Security issues detected by Akamai API Security through live traffic inspection and surfaced in the *Conformance* tab of a governance strategy alongside governance rule results. Critical and High findings map to violations, Medium to warnings, and Low and Info to informational findings. Select a finding to view remediation opportunities and apply a policy directly from the detail panel.
@@ -37,7 +37,7 @@ Cross-gateway conformance::
 A unified view of compliance status across APIs hosted on Anypoint Platform gateways and connected third-party provider gateways. Access cross-gateway conformance from the *Governed Services* tab of an active governance strategy. Use the *Any provider* filter to compare conformance by platform or focus on a specific provider.
 
 Data service::
-A dataset and its metadata ingested from Informatica Cloud Data Governance and Catalog (CDGC) into the Agent Fabric registry, normalized into a model that includes name, type, source system, owner, classifications, quality score, and glossary terms. Data services appear in the *Data* catalog and are the foundation for lineage in Context Catalog.
+A dataset and its metadata ingested from Informatica Cloud Data Governance and Catalog (CDGC) into the Agent Fabric registry, normalized into a model that includes name, type, source system, owner, classifications, quality score, and glossary terms. Data services appear in the *Data* catalog and appear as data set nodes in Agent Lineage.
 
 Enhanced experience::
 The new MuleSoft UI for managing your AI portfolio, including governance, instance management, observability, and agentic experiences.
@@ -78,7 +78,7 @@ Instance::
 A deployed version of a service on a specific gateway or runtime. Instances receive traffic on the Instance URL and proxy requests to the Target URL. Supported service types include APIs, agents, MCP servers, and Model proxies.
 
 Lineage::
-A graph of directed relationships that connects an agent to the data services it consumes, spanning agent, MCP server, API, and dataset. Context Catalog detects lineage edges from scanners, runtime configuration, and traffic traces, and classifies each edge as runtime (observed in traces) or design-time (declared). View lineage from the *Lineage* tab on an asset detail page. Lineage currently supports only agents discovered from Amazon (AWS Bedrock).
+A graph of directed relationships that connects an agent to the data services it consumes, spanning agent, MCP server, API, and dataset. Agent Lineage detects lineage edges from scanners, runtime configuration, and traffic traces, and classifies each edge as runtime (observed in traces) or design-time (declared). View lineage from the *Lineage* tab on a service detail page. Runtime lineage from trace scanning is currently available only for services from Amazon.
 
 Model Proxy::
 A gateway-backed service that routes requests to a large language model. Model proxies register in the Model Proxies catalog and support instance management, policy application, and token usage monitoring.
@@ -99,7 +99,7 @@ Platform MCP Server::
 The MCP server that exposes enhanced MuleSoft experience capabilities to MCP clients such as Claude Desktop. Use Platform MCP Server to access portfolio and governance features from supported development environments.
 
 Portfolio::
-The set of services registered or discovered within your org, organized into catalogs for agents, APIs, MCP servers, Model proxies, and gateways. Each catalog provides governance, monitoring, and instance management for the services it contains. When the Context Catalog feature is enabled, Portfolio also includes a Data Services catalog for data services imported from Informatica.
+The set of services registered or discovered within your org, organized into catalogs for agents, APIs, MCP servers, Model proxies, and gateways. Each catalog provides governance, monitoring, and instance management for the services it contains. When Agent Lineage is enabled, Portfolio also includes a *Data* catalog for data services imported from Informatica.
 
 Providers::
 The external cloud platforms connected to the enhanced experience to enable automated service discovery and import, or to connect an external vault. Configure providers under *Platform* > *Providers*.

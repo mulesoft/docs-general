@@ -85,7 +85,7 @@ Monitor usage and performance, and apply optimization policies to manage costs.
 - xref:model-proxy-token-reports.adoc[]
 - xref:exp-services-view-detailed-metrics.adoc[]
 - xref:exp-alerts-configure-notifications.adoc[]
-- xref:exp-data-service-lineage.adoc[]
+- xref:exp-agent-lineage.adoc[]
 
 | image::reuse::lm_build_1.png[""]
 [.lm-bold]##Apply Governance Rules and Policies##
