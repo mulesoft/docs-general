@@ -144,8 +144,8 @@ After the run completes, the response JSON includes:
 * The extracted output fields in the `dataContract.variables` object, where each variable includes its key, data type, label, and extracted value
 * Step-by-step execution details in the `runStart.event` object, including timestamps, execution status, duration, and browser automation details
 
-These abbreviated example shows the response structure:
-+
+This abbreviated example shows the response structure:
+
 [source,json]
 ----
 {
