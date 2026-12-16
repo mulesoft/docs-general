@@ -9,25 +9,41 @@ NOTE: The *Bridget* tab appears in the enhanced MuleSoft experience only if your
 
 == Key Benefits
 
-Browser-Based Workflow Automation:: Automate tasks that people perform by hand in web applications, such as filling out forms and moving data between screens, to reduce manual data entry.
-Legacy System Integration:: Integrate and synchronize data across systems that don't expose suitable APIs, without rewriting those systems.
-Agent-Powered Workflow Learning:: Teach Bridget a task by recording it, describing it in instructions, or letting Bridget explore the application. This approach simplifies data entry for non-technical users.
-Deterministic Execution:: Run a learned task the same way every time, so results are predictable and auditable.
-Automatic Healing:: Adapt automations when the target application's interface changes, reducing maintenance.
+* Browser-based workflow automation
++
+Automate tasks that people perform by hand in web applications, such as filling out forms and moving data between screens, to reduce manual data entry.
+* Legacy system integration 
++
+Integrate and synchronize data across systems that don't expose suitable APIs, without rewriting those systems.
+* Agent-powered workflow learning 
++
+Teach Bridget a task by recording it, describing it in instructions, or letting Bridget explore the application. This approach simplifies data entry for non-technical users.
+* Deterministic execution
++
+Run a learned task the same way every time, so results are predictable and auditable.
+Automatic healing
++
+Adapt automations when the target application's interface changes, reducing maintenance.
 
 == Use Cases
 
 Use Bridget to automate processes that previously required people to work through application screens by hand:
 
-Supplier Onboarding:: Instead of staff manually keying supplier details, certifications, and banking information into onboarding forms, Bridget enters the data. Mule applications then validate it and route it to your ERP system.
-Legacy Data Entry and Migration:: Instead of staff re-entering records into a legacy application's interface, Bridget performs the same on-screen actions, including bulk migration of historical data.
-Multi-System Workflows:: Instead of staff entering the same data into several systems, Bridget enters it once and Mule applications route it to CRM, ERP, and analytics systems.
+* Supplier onboarding
++
+Instead of staff manually keying supplier details, certifications, and banking information into onboarding forms, Bridget enters the data. Mule applications then validate it and route it to your ERP system.
+* Legacy data entry and migration
++
+Instead of staff re-entering records into a legacy application's interface, Bridget performs the same on-screen actions, including bulk migration of historical data.
+* Multi-system workflows
++
+Instead of staff entering the same data into several systems, Bridget enters it once and Mule applications route it to CRM, ERP, and analytics systems.
 
 == Limitations and Availability
 
-Desktop Applications:: Bridget automates only browser-based applications. It doesn't support desktop applications.
-Dependencies:: Bridget requires active integration with Anypoint Platform services.
-Supported Regions:: Bridget is available in North America (us-east-1, us-west-2).
+* Desktop applications: Bridget automates only browser-based applications. It doesn't support desktop applications.
+* Dependencies: Bridget requires active integration with Anypoint Platform services.
+* Supported regions: Bridget is available in North America (us-east-1, us-west-2).
 
 
 == Before You Begin
@@ -40,13 +56,163 @@ Before getting started, make sure you have:
 ** Bridget User: Runs automations
 ** Bridget Manager: Configures and manages automations, and includes Bridget User permissions
 ** Bridget Admin: Provides full administrative control, and includes Bridget Manager permissions
+* An Anypoint Platform Connected App configured with the `client_credentials` grant type if you plan to invoke Bridget integrations programmatically (see xref:exchange::connected-app-authentication.adoc[Connected App Authentication])
 
-For more information, see xref:agent-fabric::get-started.adoc#permissions[Enhanced Experience Permissions].
+For more information about roles, see xref:agent-fabric::get-started.adoc#permissions[Enhanced Experience Permissions].
 
-== Access Bridget
+== Work with Bridget
 
-From the enhanced MuleSoft experience, navigate to the *Bridget* tab and click *Go to Bridget*.
+Use Bridget in the enhanced MuleSoft experience to record browser-based workflows, validate them as integration APIs, and invoke them from Mule applications or external HTTP clients.
 
-If you don't see the *Bridget* tab, check with your organization administrator that your organization has a Bridget entitlement and that you have a Bridget role.
+To open Bridget from the enhanced MuleSoft experience, go to the *Bridget* tab and click *Go to Bridget*. 
 
+If you don't see the *Bridget* tab, ask your organization administrator that your organization has a Bridget entitlement and that you have a Bridget role.
+
+
+=== Create and Validate Bridget Integration APIs
+
+Users with the Bridget Manager or Bridget Admin role can create, test, and validate browser-based integration APIs:
+
+. In the Bridget navigation sidebar, select *Systems* and select a target web application, or add a new system.
+. On the *APIs* tab, click *+ Create API* to teach Bridget a workflow by recording steps, entering natural-language instructions, or exploring the app.
+. Define the required input parameters and expected output fields, and then validate the API so that it appears under the Validated tab for production use.
+
+// For detailed instructions on recording, configuring, and validating automations, see the Bridget documentation. (Add Salesforce link when published) 
+
+=== Invoke Bridget Integration APIs
+
+After you validate an integration API, you can invoke it from a Mule application or any external HTTP client by using Bridget's REST endpoints.
+
+==== Retrieve the API Endpoints and Schema
+
+. In Bridget, go to *Systems* and select the target system.
+. Under *APIs*, select *Validated* and open the integration API you want to run.
+. Review *Schema* to verify the required *Inputs* and expected *Outputs*.
+. Click *Copy cURL*, or click *Download OpenAPI spec* to import the definition into Anypoint Studio or Anypoint Code Builder.
+. Identify the two endpoints and required placeholders shown in the modal:
+* `<ACCESS_TOKEN>`: A Bearer token generated from your Anypoint Platform Connected App.
+* `<RUN_UUID>`: A unique UUID that you generate and pass in the `x-client-run-uuid` header across both requests for that run.
+
+==== Generate a Connected App Access Token
+
+Bridget APIs authenticate requests by using an Anypoint Platform OAuth 2.0 bearer token. See xref:exchange::connected-app-authentication.adoc[Connected App Authentication].
+
+To generate an access token by using your Connected App credentials, run:
+
+[source,bash]
+----
+curl -X POST https://anypoint.mulesoft.com/accounts/api/v2/oauth2/token \
+  -H "Content-Type: application/json" \
+  -d '{
+    "client_id": "<YOUR_CLIENT_ID>",
+    "client_secret": "<YOUR_CLIENT_SECRET>",
+    "grant_type": "client_credentials"
+  }'
+----
+
+Copy the `access_token` value from the JSON response to use as your `<ACCESS_TOKEN>`.
+
+==== Start and Poll the Integration Run
+
+Invoking a Bridget integration is an asynchronous two-step process:
+
+. Send a `POST` request to the `/runs` endpoint with your Bearer token, `x-client-run-uuid` header, and input JSON payload:
++
+[source,bash]
+----
+curl -X POST "https://anypoint.mulesoft.com/bridget/api/v1/organizations/<ORG_ID>/systems/<SYSTEM_ID>/apis/<API_ID>/runs" \
+  -H "Authorization: Bearer <ACCESS_TOKEN>" \
+  -H "x-client-run-uuid: <RUN_UUID>" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "<input_parameter>": "<value>"
+  }'
+----
++
+The response returns a `runId` and initial execution status.
+. Poll the `/runs/<RUN_ID>` endpoint by using the same `<ACCESS_TOKEN>` and `<RUN_UUID>` until `status` changes to `completed`:
++
+[source,bash]
+----
+curl -X GET "https://anypoint.mulesoft.com/bridget/api/v1/organizations/<ORG_ID>/systems/<SYSTEM_ID>/apis/<API_ID>/runs/<RUN_ID>" \
+  -H "Authorization: Bearer <ACCESS_TOKEN>" \
+  -H "x-client-run-uuid: <RUN_UUID>"
+----
++
+After the run completes, the response JSON includes:
+
+* The extracted output fields in the `dataContract.variables` object, where each variable includes its key, data type, label, and extracted value
+* Step-by-step execution details in the `runStart.event` object, including timestamps, execution status, duration, and browser automation details
+
+This abbreviated example shows the response structure:
+
+[source,json]
+----
+{
+  "status": "completed",
+  "runUuid": "fd34f2f6-1e8a-43bf-99c2-156e6485d565",
+  "result": {
+    "status": "completed",
+    "executionPhase": "executing",
+    "authenticationCompleted": true,
+    "runNumber": "46491",
+    "inputs": {
+      "ticket_number": "SCOR-376"
+    },
+    "dataContract": {
+      "key": "",
+      "iterable": false,
+      "variables": {
+        "ticket_number": {
+          "key": "ticket_number",
+          "data_type": {
+            "type": "string"
+          },
+          "label": "Ticket Number",
+          "source": "input",
+          "mode": "required",
+          "description": "Jira work item key to search for, e.g. SCOR-6",
+          "synthesized_value": "SCOR-6"
+        },
+        "dell_part_number": {
+          "key": "dell_part_number",
+          "data_type": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "runStart": {
+      "event": {
+        "startedAt": "2026-11-24T19:35:36.501917Z",
+        "endedAt": "2026-11-24T19:35:36.501917Z",
+        "phase": "run",
+        "kind": "run_start",
+        "runType": "play_integration",
+        "taskRunUuid": "fd34f2f6-1e8a-43bf-99c2-156e6485d565",
+        "attempt": 1
+      }
+    }
+  }
+}
+----
+
+TIP: When you build a Mule application to invoke Bridget, orchestrate the three HTTP calls by using HTTP Request connectors and a polling loop. Generate the Connected App token, post to `/runs`, and poll `/runs/<RUN_ID>`.
+
+=== Monitor Runs and Inspect Results in Bridget
+
+Monitor live executions and audit past runs directly in Bridget.
+
+. Open the integration API page and click *View runs*, or select *Runs* in the navigation sidebar.
+. Find the run in the Runs table and click *Open run*.
+. Track each automated step as it runs, and use the filmstrip to review individual steps or switch between *Original* and *Annotated* screenshots.
+. After the run status updates to Succeeded, click *Data* to inspect the input and output payloads.
+
+== See Also
+
+* xref:exchange::connected-app-authentication.adoc[Connected App Authentication]
+* xref:connectors::http-connector.adoc[HTTP Connector]
+* xref:studio::index.adoc[Anypoint Studio]
+* xref:composer::index.adoc[Anypoint Composer]
+* xref:general::learning-map-mulesoft-ai.adoc[MuleSoft AI]
 
